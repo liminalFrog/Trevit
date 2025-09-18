@@ -1,14 +1,26 @@
 using System;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
-namespace Trevit
+namespace Trevit.Models
 {
     public class ChecklistItem : INotifyPropertyChanged
     {
+        private string _name;
         private bool _isChecked;
-        private string _description;
         private int _order;
+
+        public string Name
+        {
+            get => _name;
+            set
+            {
+                if (_name != value)
+                {
+                    _name = value;
+                    OnPropertyChanged(nameof(Name));
+                }
+            }
+        }
 
         public bool IsChecked
         {
@@ -18,20 +30,7 @@ namespace Trevit
                 if (_isChecked != value)
                 {
                     _isChecked = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        public string Description
-        {
-            get => _description;
-            set
-            {
-                if (_description != value)
-                {
-                    _description = value;
-                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsChecked));
                 }
             }
         }
@@ -44,30 +43,32 @@ namespace Trevit
                 if (_order != value)
                 {
                     _order = value;
-                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(Order));
                 }
             }
         }
 
         public ChecklistItem()
         {
-            Description = "New Item";
-            IsChecked = false;
-            Order = 0;
         }
 
-        public ChecklistItem(string description, bool isChecked = false, int order = 0)
+        public ChecklistItem(string name, bool isChecked = false, int order = 0)
         {
-            Description = description;
+            Name = name;
             IsChecked = isChecked;
             Order = order;
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        public ChecklistItem Clone()
+        {
+            return new ChecklistItem(Name, IsChecked, Order);
         }
     }
 }

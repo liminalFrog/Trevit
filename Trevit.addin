@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Trevit</Name>
+    <AddInId>6A6AAD4F-954B-4243-B541-6EF358F8159C</AddInId>
+    <Assembly>Trevit\Trevit.dll</Assembly>
+    <FullClassName>Trevit.Application</FullClassName>
+    <VendorId>TREV</VendorId>
+    <VendorDescription>Trinity Metalworks Development</VendorDescription>
+  </AddIn>
+</RevitAddIns>

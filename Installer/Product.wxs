@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" 
+           Name="Trevit" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="Trevit Development Team" 
+           UpgradeCode="7B5A9C8D-1234-4567-8901-123456789ABC">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Description="Trevit - Revit Enhancement Add-in" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Set the installer icon -->
+    <Icon Id="TrevitIcon" SourceFile="..\Resources\icons\Trevit-48.png" />
+    <Property Id="ARPPRODUCTICON" Value="TrevitIcon" />
+
+    <Feature Id="ProductFeature" Title="Trevit" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="AddinManifest" />
+    </Feature>
+
+    <!-- Install to Revit 2026 AddIns folder -->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramDataFolder">
+        <Directory Id="AutodeskFolder" Name="Autodesk">
+          <Directory Id="RevitFolder" Name="Revit">
+            <Directory Id="AddInsFolder" Name="AddIns">
+              <Directory Id="Revit2026Folder" Name="2026">
+                <Directory Id="INSTALLFOLDER" Name="Trevit" />
+              </Directory>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <!-- Component for the main assembly -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="TrevitDLL" Guid="12345678-1234-1234-1234-123456789ABC">
+        <File Id="TrevitDLL" Source="..\bin\Release\Trevit.dll" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Component for the addin manifest -->
+    <Component Id="AddinManifest" Directory="Revit2026Folder" Guid="87654321-4321-4321-4321-123456789ABC">
+      <File Id="AddinManifest" Source="..\Trevit.addin" KeyPath="yes" />
+    </Component>
+
+  </Product>
+</Wix>
