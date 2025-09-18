@@ -1,0 +1,79 @@
+﻿<Window x:Class="Trevit.ChecklistWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Trevit Checklist - Trinity Metalworks" 
+        Height="600" Width="800" 
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Trevit;component/Resources/checklist_16.png">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <ToolBar Grid.Row="0" Height="40">
+            <Button Name="AddButton" Click="AddButton_Click" ToolTip="Add new item">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="pack://application:,,,/Trevit;component/Resources/add_16.png" Width="16" Height="16"/>
+                    <TextBlock Text=" Add" Margin="4,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Name="DeleteButton" Click="DeleteButton_Click" ToolTip="Delete selected item">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="pack://application:,,,/Trevit;component/Resources/delete_16.png" Width="16" Height="16"/>
+                    <TextBlock Text=" Delete" Margin="4,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <Separator/>
+            <Button Name="SaveButton" Click="SaveButton_Click" ToolTip="Save checklist to project">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="pack://application:,,,/Trevit;component/Resources/save_16.png" Width="16" Height="16"/>
+                    <TextBlock Text=" Save" Margin="4,0,0,0"/>
+                </StackPanel>
+            </Button>
+        </ToolBar>
+
+        <!-- Checklist DataGrid -->
+        <DataGrid Grid.Row="1" Name="ChecklistGrid" 
+                  ItemsSource="{Binding}" 
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  GridLinesVisibility="Horizontal"
+                  SelectionMode="Single"
+                  MouseDoubleClick="ChecklistGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="✓" Binding="{Binding IsChecked}" Width="30"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+                <DataGridTemplateColumn Header="Actions" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Name="MoveUpButton" Click="MoveUpButton_Click" 
+                                        Width="30" Height="25" Margin="2" ToolTip="Move up">
+                                    <Image Source="pack://application:,,,/Trevit;component/Resources/up_16.png" Width="12" Height="12"/>
+                                </Button>
+                                <Button Name="MoveDownButton" Click="MoveDownButton_Click" 
+                                        Width="30" Height="25" Margin="2" ToolTip="Move down">
+                                    <Image Source="pack://application:,,,/Trevit;component/Resources/down_16.png" Width="12" Height="12"/>
+                                </Button>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock Name="StatusText" Text="Ready"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Name="ItemCountText"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
